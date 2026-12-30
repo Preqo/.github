@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Preqo/.github/main/profile/preqo-wordmark.png" alt="PREQO" width="420">
+  <img src="https://raw.githubusercontent.com/Preqo/.github/main/profile/preqo-wordmark-animated.svg" alt="PREQO" width="420">
 </p>
 
 <h3 align="center">Plan • Study • Excel</h3>
