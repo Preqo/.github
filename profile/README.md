@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Preqo/.github/main/profile/preqo-wordmark-animated.svg" alt="PREQO" width="420">
+  <img src="https://raw.githubusercontent.com/preqo-app/.github/main/profile/preqo-wordmark-animated.svg" alt="PREQO" width="420">
 </p>
 
 <h3 align="center">Plan • Study • Excel</h3>
@@ -77,10 +77,10 @@ flowchart LR
 | Repository | Contents | Visibility |
 |---|---|---|
 | `.github` | This page and templates | Public |
-| `preqo-android` | Android app and scheduler | Public |
-| `preqo-backend` | API server | Public |
-| `preqo-content` | Subject templates | Public |
-| `preqo-web` | Web dashboard (later) | Public |
+| `preqo-android` | Android app and scheduler | Private |
+| `preqo-backend` | API server | Private |
+| `preqo-content` | Subject templates | Private |
+| `preqo-web` | Web dashboard (later) | Private |
 | `preqo-docs` | Internal documents | Private |
 | `preqo-infra` | Deployment settings (later) | Private |
 
