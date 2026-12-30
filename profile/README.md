@@ -1,30 +1,114 @@
-# PREQO
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Preqo/.github/main/profile/preqo-wordmark.png" alt="PREQO" width="420">
+</p>
 
-**Plan • Study • Excel**
+<h3 align="center">Plan • Study • Excel</h3>
 
-PREQO is a free study planner for engineering students with fixed college timetables. Miss a session and PREQO moves it to a new slot, tells you why and keeps you on track.
+<p align="center">A free study planner that moves your missed sessions and tells you why.</p>
 
-## What we're building
+---
 
-- Lectures and labs that stay locked
-- Automatic rescheduling with a plain reason
-- Buffer time for recovery
-- Works without internet, syncs when connected
-- Collects very little data
+## The problem
 
-**Status:** early development
+A lab overruns or you skip one session, and the whole study plan falls apart. PREQO repairs the plan instead.
+
+## Who it's for
+
+Engineering students with fixed college timetables.
+
+## Features
+
+**First release**
+- Logo opening screen and a greeting by name and time of day
+- Timetable with locked lectures, labs, meals and sleep
+- Study sessions with a timer
+- Buffer time kept for recovery
+- "I missed this" rescheduling with a reason
+- A clear warning when a session cannot fit
+- Works without internet
+
+**Next**
+- Subject templates and a topic map
+- Quizzes that adjust topic priority
+
+**Later**
+- Flashcards, web dashboard, syllabus reading, assistant
+
+## How the scheduler decides
+
+```
+urgency  = 1 / (1 + days_until_exam / 7)
+priority = 0.5 x urgency + 0.3 x unit_weight + 0.2 x (1 - quiz_accuracy)
+```
+
+It tries buffer time first, never moves locked blocks, respects your study hours and daily limit, and explains every move.
+
+## Tech stack
+
+| Part | Technology |
+|---|---|
+| Android app | Kotlin 2.5.0, Jetpack Compose (BOM 2026.12.00), Material 3 |
+| Phone storage and sync | Room 3, WorkManager |
+| Build | Android Gradle plugin 9.5.3, Gradle 9.9.4 |
+| Android support | API 26 and above, targets Android 17 |
+| Backend | Python 3.15, FastAPI, Pydantic |
+| Database | PostgreSQL 19, SQLAlchemy, Alembic |
+| Sign-in | Google, through Firebase Authentication |
+| AI (later) | Gemini API, backend only |
+| Web (later) | Next.js, React, Tailwind CSS |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Phone
+    UI[Compose screens] <--> S[Scheduler]
+    S <--> DB[(Room database)]
+    DB <--> W[Sync worker]
+  end
+  W <-->|HTTPS| API[FastAPI]
+  API <--> PG[(PostgreSQL)]
+  API -.later.-> AI[Gemini]
+  Web[Web dashboard, later] -.-> API
+```
 
 ## Repositories
 
-| Repository | What's in it |
+| Repository | Contents | Visibility |
+|---|---|---|
+| `.github` | This page and templates | Public |
+| `preqo-android` | Android app and scheduler | Public |
+| `preqo-backend` | API server | Public |
+| `preqo-content` | Subject templates | Public |
+| `preqo-web` | Web dashboard (later) | Public |
+| `preqo-docs` | Internal documents | Private |
+| `preqo-infra` | Deployment settings (later) | Private |
+
+## Roadmap
+
+| Weeks | Goal |
 |---|---|
-| preqo-android | Android app (Kotlin, Jetpack Compose) |
-| preqo-backend | API (FastAPI, PostgreSQL) |
-| preqo-content | Subject templates |
+| 1–3 | Timetable, sessions, rescheduling |
+| 4–5 | Topic map and quizzes |
+| 6–7 | Campus pilot |
+| 8–10 | Web dashboard and sync |
+| 11+ | Extra features, based on pilot results |
+
+## Privacy
+
+We plan to collect only what the app needs. No phone number, address, date of birth or location. Data is shared with our server only after consent.
 
 ## Contributing
 
-Every change goes through a pull request and needs the team lead's approval.
+1. Create a branch
+2. Open a pull request
+3. Wait for the team lead's review
+
+Never commit passwords, keys or real student data.
+
+## Status
+
+Early development. The app is not released yet.
 
 ## Team
 
