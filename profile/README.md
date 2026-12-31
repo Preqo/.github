@@ -77,12 +77,12 @@ flowchart LR
 | Repository | Contents | Visibility |
 |---|---|---|
 | `.github` | This page and templates | Public |
-| `preqo-android` | Android app and scheduler | Private |
-| `preqo-backend` | API server | Private |
-| `preqo-content` | Subject templates | Private |
-| `preqo-web` | Web dashboard (later) | Private |
+| `preqo-android` | Android app and scheduler | Public |
+| `preqo-backend` | API server | Public |
+| `preqo-content` | Subject templates | Public |
+| `preqo-web` | Web dashboard (not created yet) | Public |
 | `preqo-docs` | Internal documents | Private |
-| `preqo-infra` | Deployment settings (later) | Private |
+| `preqo-infra` | Deployment settings (not created yet) | Private |
 
 ## Roadmap
 
@@ -108,8 +108,4 @@ Never commit passwords, keys or real student data.
 
 ## Status
 
-Early development. The app is not released yet.
-
-## Team
-
-A team of six B.Tech students, led by [Mohammad Baqir Ansari](https://github.com/mohammadbaqiransari).
+Early development. The organisation and repositories are set up. The app is not released yet.
